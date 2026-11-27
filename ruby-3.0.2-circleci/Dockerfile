@@ -23,3 +23,19 @@ RUN \
   mv $PHANTOM_JS /usr/local/share && \
   ln -sf /usr/local/share/$PHANTOM_JS/bin/phantomjs /usr/local/bin && \
   chmod +x /usr/local/bin/phantomjs
+
+RUN curl --retry 3 --retry-all-errors -fsSLO https://data.iana.org/time-zones/tzdata-latest.tar.gz && \
+    mkdir -p /tmp/tzdata && \
+    tar -xzf tzdata-latest.tar.gz -C /tmp/tzdata && \
+    echo "Building with IANA tzdata version: $(cat /tmp/tzdata/version)" && \
+    zic -b fat -d /usr/share/zoneinfo \
+      /tmp/tzdata/africa \
+      /tmp/tzdata/antarctica \
+      /tmp/tzdata/asia \
+      /tmp/tzdata/australasia \
+      /tmp/tzdata/etcetera \
+      /tmp/tzdata/europe \
+      /tmp/tzdata/northamerica \
+      /tmp/tzdata/southamerica \
+      /tmp/tzdata/backward && \
+    rm -rf /tmp/tzdata tzdata-latest.tar.gz
