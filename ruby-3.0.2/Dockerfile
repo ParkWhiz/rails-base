@@ -19,18 +19,5 @@ RUN curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc| gpg --dearmor
   apt update && \
   apt install -y --no-install-recommends postgresql-client-17
 
-RUN curl --retry 3 --retry-all-errors -fsSLO https://data.iana.org/time-zones/tzdata-latest.tar.gz && \
-    mkdir -p /tmp/tzdata && \
-    tar -xzf tzdata-latest.tar.gz -C /tmp/tzdata && \
-    echo "Building with IANA tzdata version: $(cat /tmp/tzdata/version)" && \
-    zic -b fat -d /usr/share/zoneinfo \
-      /tmp/tzdata/africa \
-      /tmp/tzdata/antarctica \
-      /tmp/tzdata/asia \
-      /tmp/tzdata/australasia \
-      /tmp/tzdata/etcetera \
-      /tmp/tzdata/europe \
-      /tmp/tzdata/northamerica \
-      /tmp/tzdata/southamerica \
-      /tmp/tzdata/backward && \
-    rm -rf /tmp/tzdata tzdata-latest.tar.gz
+COPY scripts/install-tzdata.sh /tmp/install-tzdata.sh
+RUN /tmp/install-tzdata.sh && rm -f /tmp/install-tzdata.sh
