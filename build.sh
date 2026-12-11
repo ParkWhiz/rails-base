@@ -12,11 +12,9 @@ if [ ! -d "$dir_name" ]; then
   fi
 fi
 
-cd "$dir_name"
-
 rails_base_next_version="${name}_`date +%Y%m%d%H%M%S`"
 echo "Building rails-base for tag $rails_base_next_version"
-docker build -t parkwhiz/rails-base:$rails_base_next_version . --platform linux/amd64
+docker build -f "$dir_name/Dockerfile" -t parkwhiz/rails-base:$rails_base_next_version . --platform linux/amd64
 
 if [ $? -ne 0 ]; then
   echo

@@ -23,3 +23,6 @@ RUN \
   mv $PHANTOM_JS /usr/local/share && \
   ln -sf /usr/local/share/$PHANTOM_JS/bin/phantomjs /usr/local/bin && \
   chmod +x /usr/local/bin/phantomjs
+
+COPY scripts/install-tzdata.sh /tmp/install-tzdata.sh
+RUN /tmp/install-tzdata.sh && rm -f /tmp/install-tzdata.sh

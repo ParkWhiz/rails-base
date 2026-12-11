@@ -18,3 +18,6 @@ RUN curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc| gpg --dearmor
   sh -c 'echo "deb https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list' && \
   apt update && \
   apt install -y --no-install-recommends postgresql-client-17
+
+COPY scripts/install-tzdata.sh /tmp/install-tzdata.sh
+RUN /tmp/install-tzdata.sh && rm -f /tmp/install-tzdata.sh
